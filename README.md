@@ -1,179 +1,191 @@
-# Nodal.Design - Revit Add-in
+# Nodal for Autodesk® Revit® software
 
-A free Revit add-in suite for BIM and VDC professionals. Version 1.1.2 ships with six tools, with many more on the way.
+A Revit add-in for BIM and VDC work: conduit, MEP connections, alignment, section boxes, selection, family
+parameters and renumbering. **Version 2.0.0** has 29 tools on eight ribbon panels and supports Revit 2022 to 2027.
+
+- **Nodal** is free: 21 tools, from the Autodesk Marketplace.
+- **Nodal+** is a subscription that adds 8 advanced tools, from [nodal.design](https://nodal.design/).
+
+![The Nodal tab in Revit, with all eight panels](images/nodal-ribbon-2.0.0.png)
+
+*The Nodal tab with Nodal+ active. In the free edition the eight Nodal+ buttons keep their places, greyed.*
+
+From 2.0 this repository holds the release notes and this page, not the downloads. Get Nodal from the links below.
 
 ---
 
-## What's New in v1.1.2
+## Get Nodal
 
-- Added support for **Revit 2027**.
-- **Revit 2027 installs to a different folder.** Autodesk moved all-users add-ins from `ProgramData` to `Program Files`, and Revit 2027 ignores `ProgramData` completely — see [Installation](#installation).
+| | Nodal | Nodal+ |
+| --- | --- | --- |
+| Price | Free | Subscription, with a 7-day free trial |
+| Tools | 21 | All 29 |
+| Get it from | The Autodesk Marketplace | Your [nodal.design account](https://nodal.design/account/) |
+
+- **Nodal (free).** The 2.0.0 listing is under review by Autodesk. Check its status on the
+  [download page](https://nodal.design/download/#nodal).
+- **Nodal+.** [Start a 7-day free trial](https://nodal.design/account/) without a card, or
+  [see the plans](https://nodal.design/pricing/). Your account has the installer and your license key. The Nodal+
+  installer replaces a free Nodal already on the machine.
+
+One installer covers every supported Revit release. There is no ZIP to unblock and no files to copy by hand. Install,
+activation and troubleshooting steps are on the [docs page](https://nodal.design/docs/).
 
 ---
 
-## Panels & Tools
+## Upgrading from 1.x
+
+Nodal 1.x was copied by hand into Revit's Addins folder. Nodal 2.0 installs somewhere else and does not remove it, so
+Revit would find two copies of Nodal. Remove 1.x first:
+
+1. Close Revit.
+2. For each Revit year you installed 1.x into, delete `Nodal.addin` and the `Nodal` folder from that year's Addins
+   folder. 1.x was in one of these:
+
+   | Folder | Used for |
+   | --- | --- |
+   | `C:\ProgramData\Autodesk\Revit\Addins\<Year>\` | Revit 2022 to 2026 |
+   | `C:\Program Files\Autodesk\Revit\Addins\<Year>\` | Revit 2027 |
+   | `%AppData%\Autodesk\Revit\Addins\<Year>\` | A per-user install |
+
+3. Install Nodal 2.0 as above.
+
+Two settings do not carry over from 1.x:
+
+- **Power Knife categories.** Set them once in Power Knife's settings after upgrading.
+- **A keyboard shortcut on Parallelize.** The button's id changed, so assign the shortcut again.
+
+---
+
+## What's new in 2.0.0
+
+- **23 new tools,** on a ribbon organized into eight panels.
+- **The six 1.x tools are all still here,** and all six got better.
+- **Nodal Settings,** behind the Nodal button: your version and plan, what's new, the update check, and switches to
+  show, hide and reorder the ribbon panels.
+- **Nodal+ on the same ribbon.** The eight Nodal+ buttons keep their places in the free edition, greyed, and say why
+  when you click one.
+- **Ribbon icons that follow Revit's light or dark theme.**
+- **Press F1 on any Nodal button** to open its documentation page.
+
+The full notes are on the [changelog](https://nodal.design/changelog/) and the
+[v2.0.0 release](https://github.com/ed-fos/Nodal.Design.Release/releases/tag/v2.0.0).
+
+---
+
+## Panels and tools
+
+The panels below follow the Nodal tab left to right, as in the picture at the top. The About panel's **Nodal** button
+opens Nodal Settings. Each tool name links to its page, with a video where one has been recorded.
+
+### Family
+
+| Tool | Edition | What it does |
+| --- | --- | --- |
+| [Parameter Board](https://nodal.design/tools/family/#parameter-board) | Nodal+ | Reorder and regroup family parameters on a board. |
+| [Save Families](https://nodal.design/tools/family/#save-family) | Free | Pull editable families out to organized folders. |
+
+### Select, Filter and Analyze
+
+| Tool | Edition | What it does |
+| --- | --- | --- |
+| [Sieve](https://nodal.design/tools/filter-select-analyze/#sieve) | Nodal+ | Filter your selection by live element properties. |
+| [Element ID Selector](https://nodal.design/tools/filter-select-analyze/#element-id-selector) | Free | Select elements by ID, or straight from an error report. |
+| [Run Selector](https://nodal.design/tools/filter-select-analyze/#run-selector) | Free | Click one piece, select the whole connected run. |
+| [Run Lookup](https://nodal.design/tools/filter-select-analyze/#run-lookup) | Free | Get the length, bends, and total angle of any run. |
 
 ### Conduits
 
-Tools for conduit layout and bending.
-
-#### Conduit Offset
-Generates a parallel offset run from a selected conduit, automatically inserting the appropriate kick bends to connect the two elevations.
-
-#### Conduit Kick 90
-Draws a 90° kicked conduit segment from a selected conduit end, calculating the correct bend geometry based on conduit size and offset distance.
-
----
+| Tool | Edition | What it does |
+| --- | --- | --- |
+| [Conduit Offset](https://nodal.design/tools/conduits/#conduit-offset) | Free | Drop a clean offset between two parallel conduits. |
+| [Conduit Kick 90](https://nodal.design/tools/conduits/#conduit-kick-90) | Free | Join two perpendicular conduits with a clean kick 90. |
+| [3-Point Saddle](https://nodal.design/tools/conduits/#three-point-saddle) | Free | Hop a round obstruction with a clean 3-point saddle. |
+| [4-Point Saddle](https://nodal.design/tools/conduits/#four-point-saddle) | Free | Clear a wider obstruction with a flat-topped 4-point saddle. |
+| [Conduit Loom](https://nodal.design/tools/conduits/#conduit-loom) | Nodal+ | Run a whole bundle of conduits between two points at once. |
 
 ### Power Tools
 
-General-purpose tools that work across disciplines — conduit, cable tray, pipe, duct, and more.
+| Tool | Edition | What it does |
+| --- | --- | --- |
+| [Power Knife](https://nodal.design/tools/power-tools/#power-knife) | Free | Drag a box to cut conduit, tray, pipe, duct, or lines. |
+| [Power Connect](https://nodal.design/tools/power-tools/#power-connect) | Free | Connect two elements that won't join on their own. |
+| [Power Disconnect](https://nodal.design/tools/power-tools/#power-disconnect) | Free | Break a connection without deleting anything. |
 
-#### Power Knife
-Slice or remove sections of Conduits, Cable Trays, Pipes, Ducts, and Lines by dragging a selection rectangle.
+### 3D Views
 
-- **Fully enclosed** segments are deleted.
-- **Crossing** segments are trimmed to the box boundary.
-- No fittings or couplings are inserted.
-- Works in Plan, RCP, Elevation, Section, and 3D Orthographic views.
-- Detects overlapping elements at different elevations and prompts for resolution.
+| Tool | Edition | What it does |
+| --- | --- | --- |
+| [Smart Section Box](https://nodal.design/tools/3d-views/#smart-section-box) | Nodal+ | Build a section box from a selection or linked rooms. |
+| [Section Box Repeat](https://nodal.design/tools/3d-views/#section-box-repeat) | Nodal+ | Re-run your last section box on a new selection. |
+| [Section Box Expand](https://nodal.design/tools/3d-views/#section-box-expand) | Nodal+ | Grow the section box by exact amounts per side. |
+| [Section Box Reduce](https://nodal.design/tools/3d-views/#section-box-reduce) | Nodal+ | Shrink the section box by exact amounts per side. |
 
-Open Settings to configure which categories are affected (e.g., exclude Pipes from cuts).
+### Align
 
-#### Power Connect
-Connects two elements by powering a connection between their open connectors. Works across MEP disciplines wherever Revit connector logic applies.
+| Tool | Edition | What it does |
+| --- | --- | --- |
+| [Align to Reference](https://nodal.design/tools/align/#align-to-reference) | Free | Line a whole selection up to one element you pick. |
+| [Align Top](https://nodal.design/tools/align/#align-top) | Free | Line a selection up to its top element. |
+| [Align Bottom](https://nodal.design/tools/align/#align-bottom) | Free | Line a selection up to its bottom element. |
+| [Align Left](https://nodal.design/tools/align/#align-left) | Free | Line a selection up to its left element. |
+| [Align Right](https://nodal.design/tools/align/#align-right) | Free | Line a selection up to its right element. |
+| [Align Center (H)](https://nodal.design/tools/align/#align-center-horizontal) | Free | Center a selection on its horizontal middle. |
+| [Align Center (V)](https://nodal.design/tools/align/#align-center-vertical) | Free | Center a selection on its vertical middle. |
+| [Distribute Vertically](https://nodal.design/tools/align/#distribute-vertically) | Free | Space a selection out evenly, top to bottom. |
+| [Distribute Horizontally](https://nodal.design/tools/align/#distribute-horizontally) | Free | Space a selection out evenly, left to right. |
+| [Parallelize](https://nodal.design/tools/align/#parallelize) | Free | Rotate elements parallel to a reference, exactly. |
 
-#### Power Disconnect
-Disconnects two connected elements. The inverse operation of Power Connect — cleanly severs the connector relationship without deleting either element.
+### Utility
 
-#### Parallelize
-Rotates one or more target elements to match the orientation of a reference element, constrained to the active view plane.
-
-- Pre-select two elements to run instantly, or pick interactively.
-- Works across disciplines on any rotatable element.
-
----
-
-## Download
-
-Go to the **[Releases](https://github.com/ed-fos/Nodal.Design.Release/releases)** page and download the ZIP for your Revit version:
-
-- **Revit 2022** — `Nodal_v1.1.2_Revit2022.zip`
-- **Revit 2023** — `Nodal_v1.1.2_Revit2023.zip`
-- **Revit 2024** — `Nodal_v1.1.2_Revit2024.zip`
-- **Revit 2025** — `Nodal_v1.1.2_Revit2025.zip`
-- **Revit 2026** — `Nodal_v1.1.2_Revit2026.zip`
-- **Revit 2027** — `Nodal_v1.1.2_Revit2027.zip`
+| Tool | Edition | What it does |
+| --- | --- | --- |
+| [Renumerate](https://nodal.design/tools/utility/#renumerate) | Nodal+ | Renumber elements in the order you click them. |
 
 ---
 
-## Installation
+## Supported versions
 
-**IMPORTANT: Do Step 1 before extracting. This prevents Windows from blocking the add-in files.**
+| Revit | .NET runtime |
+| --- | --- |
+| 2022 | .NET Framework 4.8 |
+| 2023 | .NET Framework 4.8 |
+| 2024 | .NET Framework 4.8 |
+| 2025 | .NET 8 |
+| 2026 | .NET 8 |
+| 2027 | .NET 10 |
 
-1. **Unblock the ZIP file.** Right-click the downloaded ZIP → **Properties** → check the **"Unblock"** checkbox at the bottom of the General tab → click **OK**. This must be done before extracting.
-
-2. **Extract the ZIP** to a temporary location.
-
-3. **Copy `Nodal.addin` and the `Nodal` folder** into the Addins directory for your Revit version. **The directory moved in Revit 2027**, so use the row that matches:
-
-   | Revit Version | Addins Directory |
-   |--------------|------------------|
-   | 2022–2026 | `C:\ProgramData\Autodesk\Revit\Addins\<Year>\` |
-   | 2027 and later | `C:\Program Files\Autodesk\Revit\Addins\<Year>\` |
-
-   Both files go in the same folder — `Nodal.addin` sits next to the `Nodal` folder, not inside it.
-
-4. **Launch Revit.** Look for the **Nodal** tab on the ribbon.
-
-> **Note for Revit 2022–2026:** `ProgramData` is a hidden folder. Paste the path directly into File Explorer's address bar.
-
-> **Note for Revit 2027 and later:** Writing to `Program Files` needs administrator rights. If you don't have them, install for your user only instead — everything works the same:
-> ```
-> %AppData%\Autodesk\Revit\Addins\2027\
-> ```
-> Revit 2027 **ignores** `C:\ProgramData` entirely, so installing there will silently do nothing.
->
-> Use the shared `Revit\Addins` folder shown above — **not** `C:\Program Files\Autodesk\Revit 2027\`, which is reserved for Autodesk's own add-ins.
-
-To uninstall, delete the `Nodal.addin` file and the `Nodal` folder.
+Both editions support all six. Revit brings the runtime it needs, so there is nothing else to install.
 
 ---
 
-## Troubleshooting
+## Help and feedback
 
-### "Revit cannot run the external application" / System.IO.FileLoadException (0x80131515)
-
-This means Windows blocked the DLL files because they were downloaded from the internet. To fix it:
-
-1. **Delete** the `Nodal.addin` file and `Nodal` folder from your Addins directory.
-2. Go back to the downloaded ZIP file in your Downloads folder.
-3. Right-click the ZIP → **Properties** → check **"Unblock"** → **OK**.
-4. Re-extract the ZIP and copy the files again following the installation steps above.
-
-### "Could not load type" / System.TypeLoadException
-
-This means you installed the wrong version. Make sure you download the ZIP that matches your Revit version exactly — the Revit 2025 ZIP will not work in Revit 2024 or 2026.
-
-### Tools don't appear on the ribbon
-
-First, check you are using the right Addins directory for your Revit version — see [Installation](#installation). **Revit 2027 does not read `C:\ProgramData`**; if you installed there, Revit starts normally and simply never loads the add-in.
-
-Then make sure the folder structure is correct:
-```
-<Addins directory for your Revit version>\
-├── Nodal.addin
-└── Nodal\
-    ├── Nodal.App.dll
-    ├── Nodal.Core.dll
-    ├── Nodal.UI.dll
-    ├── Nodal.Conduit.dll
-    ├── Nodal.MEP.dll
-    └── assets\
-        └── icons\
-            └── (icon files)
-```
+- **How to:** the [docs page](https://nodal.design/docs/), or hover any Nodal button and press F1.
+- **Support:** support@nodal.design. Nodal keeps a log in `%LOCALAPPDATA%\Nodal\logs` that you can attach. Remove any
+  license keys or sign-in links from it first.
+- **Ideas:** [request a feature](https://nodal.design/request-a-feature/).
+- **Bugs:** [open an issue](https://github.com/ed-fos/Nodal.Design.Release/issues) here, or email support.
 
 ---
 
-## Supported Versions
+## Older versions
 
-| Revit Version | .NET Runtime | Status |
-|--------------|-------------|--------|
-| 2022 | .NET Framework 4.8 | Supported |
-| 2023 | .NET Framework 4.8 | Supported |
-| 2024 | .NET Framework 4.8 | Supported |
-| 2025 | .NET 8 | Supported |
-| 2026 | .NET 8 | Supported |
-| 2027 | .NET 10 | Supported |
-
----
-
-## Feedback & Issues
-
-Found a bug or have a feature request? Open an issue on [GitHub](https://github.com/ed-fos/Nodal.Design.Release/issues) or reach out on LinkedIn.
-
----
-
-## Tools in Pipeline
-
-- Run Selector
-- Run Lookup
-- Renumber Elements
-- Smart Section Box
+Nodal 1.0.0 to 1.1.2 stay on the [Releases](https://github.com/ed-fos/Nodal.Design.Release/releases) page as `.7z`
+archives for installing by hand. They are no longer updated.
 
 ---
 
 ## Author
 
-Edward Foster - [nodal.design](https://nodal.design)
-
-**Website:** [nodal.design](https://nodal.design) (coming soon)
-
-**GitHub:** [github.com/ed-fos/Nodal.Design.Release](https://github.com/ed-fos/Nodal.Design.Release)
+Edward Foster, [Nodal Design Labs](https://nodal.design/)
 
 ## License
 
-Copyright © Edward Foster 2026. All rights reserved.
+© 2026 TD Vision U. All rights reserved. Nodal Design Labs is a trademark of TD Vision U.
 
-This software is provided as a free download for personal and commercial use with Autodesk Revit. Redistribution of the compiled binaries or any modified versions is not permitted without written consent from the author.
+Use of Nodal and Nodal+ is governed by the [Terms of Service](https://nodal.design/legal/terms/) and the
+[Privacy Policy](https://nodal.design/legal/privacy/).
+
+Nodal is not affiliated with, endorsed by, or sponsored by Autodesk, Inc. Autodesk and Revit are trademarks of
+Autodesk, Inc.
