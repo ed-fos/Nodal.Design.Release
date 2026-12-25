@@ -1,16 +1,16 @@
 # Nodal for Autodesk® Revit® software
 
 A Revit add-in for BIM and VDC work: conduit, MEP connections, alignment, section boxes, selection, family
-parameters and renumbering. **Version 2.0.0** has 29 tools on eight ribbon panels and supports Revit 2022 to 2027.
+parameters and renumbering. **Version 2.1.0** has 29 tools on eight ribbon panels and supports Revit 2022 to 2027.
 
-- **Nodal** is free: 21 tools, from the Autodesk Marketplace.
-- **Nodal+** is a subscription that adds 8 advanced tools, from [nodal.design](https://nodal.design/).
+- **Nodal** includes 21 free tools.
+- **Nodal+** adds 8 advanced tools with a subscription from [nodal.design](https://nodal.design/).
 
 ![The Nodal tab in Revit, with all eight panels](images/nodal-ribbon-2.0.0.png)
 
 *The Nodal tab with Nodal+ active. In the free edition the eight Nodal+ buttons keep their places, greyed.*
 
-From 2.0 this repository holds the release notes and this page, not the downloads. Get Nodal from the links below.
+This repository hosts the release notes for Nodal 2.x. Get the installers from the links below.
 
 ---
 
@@ -20,13 +20,14 @@ From 2.0 this repository holds the release notes and this page, not the download
 | --- | --- | --- |
 | Price | Free | Subscription, with a 7-day free trial |
 | Tools | 21 | All 29 |
-| Get it from | The Autodesk Marketplace | Your [nodal.design account](https://nodal.design/account/) |
+| Get it from | [Autodesk Marketplace](https://nodal.design/autodesk-marketplace-revit) | Your [nodal.design account](https://nodal.design/account/) |
 
-- **Nodal (free).** The 2.0.0 listing is under review by Autodesk. Check its status on the
-  [download page](https://nodal.design/download/#nodal).
-- **Nodal+.** [Start a 7-day free trial](https://nodal.design/account/) without a card, or
-  [see the plans](https://nodal.design/pricing/). Your account has the installer and your license key. The Nodal+
-  installer replaces a free Nodal already on the machine.
+The Autodesk Marketplace listing may lag behind the latest release while Autodesk reviews updates.
+
+You can also use the free tools with the **Nodal+ 2.1.0 installer**. Sign in to download it without starting a trial
+or paying. To unlock all 29 tools, [start a 7-day free trial](https://nodal.design/download/#nodal-plus) without a
+card or [see the plans](https://nodal.design/pricing/). Your license key will be in your account. The Nodal+
+installer replaces a free Nodal already on the machine.
 
 One installer covers every supported Revit release. There is no ZIP to unblock and no files to copy by hand. Install,
 activation and troubleshooting steps are on the [docs page](https://nodal.design/docs/).
@@ -35,7 +36,7 @@ activation and troubleshooting steps are on the [docs page](https://nodal.design
 
 ## Upgrading from 1.x
 
-Nodal 1.x was copied by hand into Revit's Addins folder. Nodal 2.0 installs somewhere else and does not remove it, so
+Nodal 1.x was copied by hand into Revit's Addins folder. Nodal 2.x installs somewhere else and does not remove it, so
 Revit would find two copies of Nodal. Remove 1.x first:
 
 1. Close Revit.
@@ -48,7 +49,7 @@ Revit would find two copies of Nodal. Remove 1.x first:
    | `C:\Program Files\Autodesk\Revit\Addins\<Year>\` | Revit 2027 |
    | `%AppData%\Autodesk\Revit\Addins\<Year>\` | A per-user install |
 
-3. Install Nodal 2.0 as above.
+3. Install Nodal 2.x as above.
 
 Two settings do not carry over from 1.x:
 
@@ -57,25 +58,24 @@ Two settings do not carry over from 1.x:
 
 ---
 
-## What's new in 2.0.0
+## What's new in 2.1.0
 
-- **23 new tools,** on a ribbon organized into eight panels.
-- **The six 1.x tools are all still here,** and all six got better.
-- **Nodal Settings,** behind the Nodal button: your version and plan, what's new, the update check, and switches to
-  show, hide and reorder the ribbon panels.
-- **Nodal+ on the same ribbon.** The eight Nodal+ buttons keep their places in the free edition, greyed, and say why
-  when you click one.
-- **Ribbon icons that follow Revit's light or dark theme.**
-- **Press F1 on any Nodal button** to open its documentation page.
+- **Dark mode.** Nodal windows follow Revit's theme, even while they're open. Dark mode works in Revit 2024 and newer.
+- **A new Nodal Settings.** Drag panels into order, hide the ones you don't use and switch between saved profiles.
+  The ribbon updates without a restart. Your custom 2.0.0 layout carries over as **Profile 1**.
+- **Report a bug.** Open the [bug report page](https://nodal.design/bug-report/) from Nodal Settings or a tool's account menu.
+- **General improvements.** A cleaner, more consistent look across the tools, with item counts that are easier to read.
+- **Security update.** We updated Nodal+ licensing behind the scenes to keep licenses and free trials secure.
+  There's nothing you need to do.
 
-The full notes are on the [changelog](https://nodal.design/changelog/) and the
-[v2.0.0 release](https://github.com/ed-fos/Nodal.Design.Release/releases/tag/v2.0.0).
+See the screenshots and demo in the [changelog](https://nodal.design/changelog/#v2.1.0) or read the
+[v2.1.0 release notes](https://github.com/ed-fos/Nodal.Design.Release/releases/tag/v2.1.0).
 
 ---
 
 ## Panels and tools
 
-The panels below follow the Nodal tab left to right, as in the picture at the top. The About panel's **Nodal** button
+The panels below follow the default order on the Nodal tab, as shown above. The About panel's **Nodal** button
 opens Nodal Settings. Each tool name links to its page, with a video where one has been recorded.
 
 ### Family
@@ -165,7 +165,7 @@ Both editions support all six. Revit brings the runtime it needs, so there is no
 - **Support:** support@nodal.design. Nodal keeps a log in `%LOCALAPPDATA%\Nodal\logs` that you can attach. Remove any
   license keys or sign-in links from it first.
 - **Ideas:** [request a feature](https://nodal.design/request-a-feature/).
-- **Bugs:** [open an issue](https://github.com/ed-fos/Nodal.Design.Release/issues) here, or email support.
+- **Bugs:** [report a bug](https://nodal.design/bug-report/) or email support.
 
 ---
 
